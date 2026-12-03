@@ -277,6 +277,7 @@ class NeuralAllocator:
                 if stale >= self.patience:
                     break
 
+        assert best_state
         self.net.load_state_dict(best_state)
         self.best_score_ = best
         return self
